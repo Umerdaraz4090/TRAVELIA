@@ -1,0 +1,269 @@
+/* =========================================
+   1. GLOBAL DEFAULTS & VARIABLES
+   ========================================= */
+:root {
+    --primary-purple: #5d50c6;
+    --primary-coral: #ff7c7c;
+    --text-dark: #1a1a1a;
+    --text-light: #666;
+    --white: #ffffff;
+    --bg-light: #fbfbfb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   2. THE NAVIGATION BAR (FIXED LOGO-LEFT, LINKS-RIGHT)
+   ========================================= */
+.main-nav {
+    width: 100% !important;
+    background: var(--white) !important;
+    padding: 20px 0 !important;
+    position: sticky !important;
+    top: 0;
+    z-index: 9999;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+.nav-wrapper {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+    display: flex !important;
+    justify-content: space-between !important; /* Forces Logo and Menu apart */
+    align-items: center !important;
+}
+
+.logo-box img {
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+.nav-menu {
+    display: flex !important;
+    list-style: none !important;
+    gap: 40px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.nav-menu li a {
+    text-decoration: none !important;
+    color: var(--text-dark) !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav-menu li a.active,
+.nav-menu li a:hover {
+    color: var(--primary-purple) !important;
+}
+
+/* =========================================
+   3. JOURNAL SECTION & DELETE BUTTON
+   ========================================= */
+.journal-section {
+    padding: 80px 0;
+    background-color: var(--bg-light);
+    min-height: 100vh;
+}
+
+.journal-input-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    max-width: 650px;
+    margin: 0 auto 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.journal-input-card input, 
+.journal-input-card textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+.btn-primary {
+    background: var(--primary-purple);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #4a3eb0;
+}
+
+.journal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.note-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    position: relative;
+    border-top: 4px solid var(--primary-purple);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease;
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+}
+
+.note-date {
+    display: block;
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+.note-card h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.note-card p {
+    color: var(--text-light);
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+/* THE DELETE BUTTON FIX */
+.delete-icon-wrapper {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.delete-icon-wrapper:hover {
+    background: rgba(255, 124, 124, 0.1);
+}
+
+.delete-btn {
+    color: var(--primary-coral);
+    font-size: 24px;
+}
+
+/* =========================================
+   4. PACKAGES GRID
+   ========================================= */
+.packages-section {
+    padding: 100px 0;
+    background-color: var(--bg-light);
+}
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.package-card {
+    background: var(--white);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.package-img {
+    position: relative;
+    height: 250px;
+}
+
+.package-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.price-tag {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: var(--primary-purple);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-weight: 700;
+}
+
+/* =========================================
+   5. FOOTER
+   ========================================= */
+.footer {
+    padding: 80px 0 40px;
+    background: var(--white);
+    border-top: 1px solid #eee;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.input-wrapper {
+    display: flex;
+    margin-top: 15px;
+}
+
+.input-field {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px 0 0 10px;
+    outline: none;
+    width: 250px;
+}
+
+.input-btn {
+    background: var(--primary-purple);
+    color: white;
+    padding: 0 20px;
+    border-radius: 0 10px 10px 0;
+    border: none;
+    cursor: pointer;
+}

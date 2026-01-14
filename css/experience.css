@@ -1,0 +1,251 @@
+/* =========================================
+   1. GLOBAL DEFAULTS
+   ========================================= */
+:root {
+    --primary-purple: #5d50c6;
+    --text-dark: #1a1a1a;
+    --text-light: #666;
+    --white: #ffffff;
+    --section-padding: 100px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   2. THE CLEAN NAV BAR (LOGO LEFT, LINKS RIGHT)
+   ========================================= */
+/* =========================================
+   2. THE CLEAN NAV BAR (FIXED)
+   ========================================= */
+nav {
+    width: 100%;
+    background: #ffffff;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* This is the key: The inner container must have a width */
+.nav__container {
+    max-width: 1200px; /* Limits how far apart they go */
+    width: 90%;        /* Keeps padding on smaller screens */
+    margin: 0 auto;    /* Centers the whole navbar on the page */
+    display: flex;
+    justify-content: space-between; /* Pushes Logo to Left, Links to Right */
+    align-items: center;
+}
+
+.nav__logo img {
+    height: 38px;
+    width: auto;
+    display: block;
+}
+
+.nav__links {
+    display: flex;
+    list-style: none;
+    gap: 35px; /* Adjust spacing between menu items */
+    margin: 0;
+    padding: 0;
+}
+
+.nav__links li a {
+    text-decoration: none;
+    color: #1a1a1a;
+    font-weight: 700; /* Bold as per your screenshots */
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: 0.3s ease;
+}
+
+/* Highlight the active page */
+.nav__links li a:hover,
+.nav__links li a.active {
+    color: #5d50c6;
+}
+
+/* =========================================
+   3. EXPERIENCE SECTION (Clean Side-by-Side)
+   ========================================= */
+.exp {
+    padding: var(--section-padding) 0;
+}
+
+.exp .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.exp-content {
+    flex: 1;
+}
+
+.section-subtitle {
+    color: var(--primary-purple);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.section-text {
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.exp-list {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+}
+
+.item-title {
+    font-size: 32px;
+    color: var(--primary-purple);
+    margin-bottom: 5px;
+}
+
+.item-text {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.exp-banner {
+    flex: 1;
+    position: relative;
+    text-align: right;
+}
+
+.exp-banner img.w-100 {
+    max-width: 450px;
+    border-radius: 20px;
+}
+
+/* =========================================
+   4. BANNER STATS SECTION (Cards)
+   ========================================= */
+.banner__container {
+    display: flex;
+    justify-content: space-around;
+    background: var(--bg-light);
+    padding: 60px 20px;
+    border-radius: 30px;
+    margin: 50px auto;
+    max-width: 1200px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.banner__card {
+    text-align: center;
+}
+
+.banner__card h4 {
+    font-size: 36px;
+    color: var(--primary-purple);
+}
+
+/* =========================================
+   5. CLIENTS / TESTIMONIALS
+   ========================================= */
+.client__container {
+    padding: var(--section-padding) 0;
+    text-align: center;
+}
+
+.client__card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    margin: 20px;
+    text-align: left;
+}
+
+.client__details {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.client__details img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+/* =========================================
+   6. FOOTER
+   ========================================= */
+.footer {
+    padding: 80px 0 30px;
+    border-top: 1px solid #eee;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+.input-wrapper {
+    display: flex;
+    margin-top: 20px;
+}
+
+.input-field {
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 10px 0 0 10px;
+    outline: none;
+    width: 250px;
+}
+
+.input-btn {
+    background: var(--primary-purple);
+    color: white;
+    padding: 0 20px;
+    border-radius: 0 10px 10px 0;
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 992px) {
+    .exp .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .exp-list {
+        justify-content: center;
+    }
+    .nav__links {
+        display: none; /* Add a hamburger menu later if needed */
+    }
+}
